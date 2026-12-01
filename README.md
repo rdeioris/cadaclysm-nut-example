@@ -103,7 +103,7 @@ pub fn blank() -> cadaclysm_sdk::Result<Solid> {
 pub fn threaded(blank: &Solid) -> cadaclysm_sdk::Result<Solid> {
     // The bore is the one cylinder face of the blank whose middle lies 30 mm from the axis.
     let mut bores = Vec::new();
-    for face in 0..blank.faces()? {
+    for face in 0..blank.face_count()? {
         // face_ref: the surface's kind (cylinder 1), then a point on the face's middle.
         let r = blank.face_ref(face)?;
         if r[0] == 1.0 && (r[1].hypot(r[2]) - 30.0).abs() < 1e-6 {
@@ -158,7 +158,7 @@ pub struct Shown<'v> {
 
 pub fn present<'v, 'a>(view: &'v View<'a>, nut: &'a Solid) -> cadaclysm_sdk::Result<Shown<'v>> {
     let mass = nut.mass(0.0)?;
-    let faces = nut.faces()?;
+    let faces = nut.face_count()?;
     let kg = mass.volume * STEEL;
     let [cx, cy, cz] = mass.centroid;
     let figures = format!(
@@ -203,7 +203,7 @@ pub fn face_info(nut: &Solid, face: u32) -> cadaclysm_sdk::Result<String> {
     let ([x, y, z], [nx, ny, nz]) = (frame.origin(), frame.z());
     Ok(format!(
         "face {face} of {}\n{kind}\narea {area:.0} mm2\ncentre {x:.1}, {y:.1}, {z:.1} mm\nnormal {nx:.2}, {ny:.2}, {nz:.2}",
-        nut.faces()?
+        nut.face_count()?
     ))
 }
 
